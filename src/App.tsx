@@ -1,13 +1,26 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AudioProvider } from './context/AudioContext'
 import { LanguageProvider, useLanguage } from './context/LanguageContext'
 import { FooterSection } from './components/core/FooterSection'
 import { HeroHub } from './components/core/HeroHub'
 import { TopBar } from './components/core/TopBar'
+import { DualShowcase } from './components/showcase/DualShowcase'
+import { JourneySection } from './components/showcase/JourneySection'
 
 function HubWorkspace() {
   const { lang } = useLanguage()
   const [commandOpen, setCommandOpen] = useState(false)
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setCommandOpen((prev) => !prev)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
 
   return (
     <div className="min-h-screen bg-black text-zinc-100">
@@ -15,30 +28,15 @@ function HubWorkspace() {
 
       <main>
         <HeroHub />
+        <JourneySection />
+        <DualShowcase />
 
-        {/* SLOT CLAUDE 2: Ganti blok ini dengan <JourneySection /> & <DualShowcase /> */}
-        <section
-          id="journey"
-          className="mx-auto max-w-6xl border-b border-zinc-900 px-4 py-16 sm:px-6"
-        >
-          <div className="rounded-2xl border border-dashed border-zinc-800 bg-noir-900/60 p-8 text-center">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#950101]">
-              Module Slot · Claude 2
-            </p>
-            <h2 className="mt-2 font-display text-3xl uppercase text-zinc-200">
-              {lang === 'id'
-                ? 'CV Psikologi, Timeline DPM & Dual Showcase (Kerja + Creative Lab)'
-                : 'Psychology CV, DPM Timeline & Dual Showcase (Career + Creative Lab)'}
-            </h2>
-            <p className="mx-auto mt-2 max-w-xl text-sm text-zinc-400">
-              {lang === 'id'
-                ? 'Data lengkap sudah siap di src/data/content.ts — siap dirakit menjadi section interaktif oleh Akun Claude berikutnya.'
-                : 'Structured bilingual data is ready in src/data/content.ts for the next Claude builder.'}
-            </p>
-          </div>
-        </section>
-
-        {/* SLOT CLAUDE 3: <MusicDrawer />, <AudioPlayground />, <CommandPalette />, <AskMyCvDrawer /> */}
+        {/* SLOT CLAUDE INTERAKTIF:
+            1. <MusicPlayerDrawer />
+            2. <AudioPlayground />
+            3. <AskMyCvDrawer />
+            4. Ganti modal placeholder di bawah dengan <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
+        */}
         {commandOpen && (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
@@ -53,8 +51,8 @@ function HubWorkspace() {
               </p>
               <p className="mt-2 text-sm text-zinc-300">
                 {lang === 'id'
-                  ? 'Slot ini siap diisi oleh Claude 3 menjadi Command Palette Ctrl+K penuh, Audio-Reactive Playground, dan Ask My CV Concierge.'
-                  : 'Ready for Claude 3 to upgrade into full Ctrl+K Command Palette, Audio-Reactive Playground, and Ask My CV.'}
+                  ? 'Slot ini siap diganti dengan CommandPalette.tsx, MusicPlayerDrawer.tsx, AudioPlayground.tsx, dan AskMyCvDrawer.tsx.'
+                  : 'Ready to be upgraded with CommandPalette.tsx, MusicPlayerDrawer.tsx, AudioPlayground.tsx, and AskMyCvDrawer.tsx.'}
               </p>
               <button
                 type="button"
