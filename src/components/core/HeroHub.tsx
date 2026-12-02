@@ -13,18 +13,15 @@ export function HeroHub() {
       id="top"
       className="relative overflow-hidden border-b border-zinc-900 bg-black pb-14 pt-8 sm:pt-12"
     >
-      {/* Ambient Crimson Radial Glow */}
       <div className="pointer-events-none absolute inset-0 bg-crimson-glow" />
       <div className="pointer-events-none absolute inset-0 noise-overlay opacity-50" />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Top Editorial Micro-Header */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
           <span className="text-[#950101]">● {PROFILE.locationPublic}</span>
           <span>DPM F PSIKOLOGI UMS · 2024–2026</span>
         </div>
 
-        {/* Giant Condensed Backdrop Wordmark */}
         <div className="relative flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -33,16 +30,15 @@ export function HeroHub() {
             aria-hidden="true"
             className="pointer-events-none select-none text-center font-display text-[17vw] font-bold uppercase leading-[0.82] tracking-tight text-transparent sm:text-[138px] md:text-[168px]"
             style={{
-              backgroundImage: 'linear-gradient(180deg, #950101 0%, #3D0000 78%, rgba(0,0,0,0) 100%)',
+              backgroundImage:
+                'linear-gradient(180deg, #950101 0%, #3D0000 78%, rgba(0,0,0,0) 100%)',
               WebkitBackgroundClip: 'text',
             }}
           >
             {PROFILE.backdropWord}
           </motion.div>
 
-          {/* 3-Column Editorial Poster Overlay */}
           <div className="relative z-10 -mt-10 grid w-full grid-cols-1 items-end gap-8 sm:-mt-16 lg:grid-cols-12">
-            {/* Left: Identity & Bio */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -50,9 +46,7 @@ export function HeroHub() {
               className="order-2 space-y-4 lg:order-1 lg:col-span-4 lg:pb-4"
             >
               <div>
-                <p className="font-serif text-2xl italic text-zinc-300">
-                  {t(PROFILE.greeting)}
-                </p>
+                <p className="font-serif text-2xl italic text-zinc-300">{t(PROFILE.greeting)}</p>
                 <h1 className="font-display text-5xl font-bold uppercase leading-[0.94] tracking-tight text-zinc-100 sm:text-6xl">
                   {PROFILE.shortName}
                 </h1>
@@ -61,9 +55,7 @@ export function HeroHub() {
                 </p>
               </div>
 
-              <p className="max-w-md text-sm leading-relaxed text-zinc-400">
-                {t(PROFILE.bio)}
-              </p>
+              <p className="max-w-md text-sm leading-relaxed text-zinc-400">{t(PROFILE.bio)}</p>
 
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <button
@@ -94,7 +86,6 @@ export function HeroHub() {
               </div>
             </motion.div>
 
-            {/* Center: Monochrome Portrait Frame */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -118,8 +109,8 @@ export function HeroHub() {
                     </div>
                     <p className="font-mono text-[10px] leading-relaxed text-zinc-500">
                       {lang === 'id'
-                        ? 'Tambahkan fotomu di public/images/portrait.jpg lalu isi portraitUrl di src/data/content.ts'
-                        : 'Drop your portrait at public/images/portrait.jpg and update portraitUrl in src/data/content.ts'}
+                        ? 'Atur foto lewat admin.html atau isi portraitUrl di src/data/content.ts'
+                        : 'Set portrait via admin.html or portraitUrl in src/data/content.ts'}
                     </p>
                   </div>
                 )}
@@ -127,7 +118,6 @@ export function HeroHub() {
               </div>
             </motion.div>
 
-            {/* Right: Key Stats */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -152,7 +142,6 @@ export function HeroHub() {
           </div>
         </div>
 
-        {/* Anti-Linktree Bespoke Quick Link Dock */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}

@@ -1,12 +1,26 @@
 import type { TrackItem } from '../types/portfolio'
 
+export const STORAGE_PLAYLIST_KEY = 'rava_hub_playlist_v1'
+
+function readPlaylistOverride(): TrackItem[] | null {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = window.localStorage.getItem(STORAGE_PLAYLIST_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as TrackItem[]
+    return Array.isArray(parsed) && parsed.length > 0 ? parsed : null
+  } catch {
+    return null
+  }
+}
+
 /**
  * Playlist berkonsep "Curated Viral & Late-Night Vibes".
  * - Jika ingin memutar file MP3 asli, taruh file di `public/audio/track-1.mp3` lalu isi `audioUrl`.
  * - Jika `audioUrl` dikosongkan, AudioEngine otomatis menghasilkan ambient groove Web Audio
  *   yang nyata dan menggerakkan Vinyl + Visualizer tanpa error hak cipta di GitHub.
  */
-export const PLAYLIST: TrackItem[] = [
+export const PLAYLIST: TrackItem[] = readPlaylistOverride() ?? [
   {
     id: 'track-1',
     title: 'Midnight Crimson (Viral Lo-Fi Edit)',

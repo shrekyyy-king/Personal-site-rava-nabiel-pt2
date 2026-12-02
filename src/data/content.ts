@@ -1,3 +1,4 @@
+import fileOverride from './override.json'
 import type {
   AssistantKnowledgeItem,
   CreativeLabItem,
@@ -9,7 +10,32 @@ import type {
   StatItem,
 } from '../types/portfolio'
 
-export const PROFILE = {
+export const STORAGE_CONTENT_KEY = 'rava_hub_content_v1'
+
+interface ContentOverride {
+  profile?: Partial<typeof DEFAULT_PROFILE>
+  stats?: StatItem[]
+  socialLinks?: SocialLink[]
+  education?: EducationItem[]
+  researchItems?: ResearchItem[]
+  experienceTimeline?: ExperienceItem[]
+  coreSkills?: string[]
+  careerPortfolio?: PortfolioItem[]
+  creativeLabItems?: CreativeLabItem[]
+}
+
+function readContentOverride(): ContentOverride | null {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = window.localStorage.getItem(STORAGE_CONTENT_KEY)
+    if (!raw) return null
+    return JSON.parse(raw) as ContentOverride
+  } catch {
+    return null
+  }
+}
+
+const DEFAULT_PROFILE = {
   name: 'Muhammad Rava Nabiel',
   shortName: 'RAVA NABIEL',
   monogram: 'MRN',
@@ -47,7 +73,28 @@ export const PROFILE = {
   },
 }
 
-export const STATS: StatItem[] = [
+const localOverride = readContentOverride()
+const baseOverride = fileOverride as ContentOverride
+const override: ContentOverride = {
+  ...baseOverride,
+  ...localOverride,
+  profile: {
+    ...(baseOverride.profile ?? {}),
+    ...(localOverride?.profile ?? {}),
+  },
+}
+
+export const PROFILE = {
+  ...DEFAULT_PROFILE,
+  ...(override?.profile ?? {}),
+  greeting: override?.profile?.greeting ?? DEFAULT_PROFILE.greeting,
+  roleTitle: override?.profile?.roleTitle ?? DEFAULT_PROFILE.roleTitle,
+  statusBadge: override?.profile?.statusBadge ?? DEFAULT_PROFILE.statusBadge,
+  bio: override?.profile?.bio ?? DEFAULT_PROFILE.bio,
+  manifesto: override?.profile?.manifesto ?? DEFAULT_PROFILE.manifesto,
+}
+
+export const STATS: StatItem[] = override?.stats ?? [
   {
     value: '2023+',
     label: { id: 'Studi Psikologi UMS', en: 'Psychology Studies UMS' },
@@ -62,7 +109,7 @@ export const STATS: StatItem[] = [
   },
 ]
 
-export const SOCIAL_LINKS: SocialLink[] = [
+export const SOCIAL_LINKS: SocialLink[] = override?.socialLinks ?? [
   {
     id: 'instagram',
     label: 'Instagram',
@@ -104,7 +151,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
 ]
 
-export const EDUCATION: EducationItem[] = [
+export const EDUCATION: EducationItem[] = override?.education ?? [
   {
     period: '2023 – Sekarang',
     institution: 'Universitas Muhammadiyah Surakarta (UMS)',
@@ -135,7 +182,7 @@ export const EDUCATION: EducationItem[] = [
   },
 ]
 
-export const RESEARCH_ITEMS: ResearchItem[] = [
+export const RESEARCH_ITEMS: ResearchItem[] = override?.researchItems ?? [
   {
     index: '01',
     title: {
@@ -186,7 +233,7 @@ export const RESEARCH_ITEMS: ResearchItem[] = [
   },
 ]
 
-export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
+export const EXPERIENCE_TIMELINE: ExperienceItem[] = override?.experienceTimeline ?? [
   {
     index: '01',
     period: '2026',
@@ -259,7 +306,7 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
   },
 ]
 
-export const CORE_SKILLS: string[] = [
+export const CORE_SKILLS: string[] = override?.coreSkills ?? [
   'Psychological Observation',
   'Psychometric Validation (SERVQUAL)',
   'Public Speaking & MC',
@@ -271,7 +318,7 @@ export const CORE_SKILLS: string[] = [
   'Financial Web Prototyping',
 ]
 
-export const CAREER_PORTFOLIO: PortfolioItem[] = [
+export const CAREER_PORTFOLIO: PortfolioItem[] = override?.careerPortfolio ?? [
   {
     id: 'servqual-empathy',
     index: '01',
@@ -328,7 +375,7 @@ export const CAREER_PORTFOLIO: PortfolioItem[] = [
   },
 ]
 
-export const CREATIVE_LAB_ITEMS: CreativeLabItem[] = [
+export const CREATIVE_LAB_ITEMS: CreativeLabItem[] = override?.creativeLabItems ?? [
   {
     id: 'excel-personal-cashflow',
     index: '01',
@@ -415,8 +462,8 @@ export const ASSISTANT_KNOWLEDGE: AssistantKnowledgeItem[] = [
       en: 'Who is Muhammad Rava Nabiel?',
     },
     answer: {
-      id: 'Muhammad Rava Nabiel adalah mahasiswa S1 Psikologi Universitas Muhammadiyah Surakarta (angkatan 2023) sekaligus Wakil Ketua SPL DPM F Psikologi UMS 2026. Ia menggabungkan ketertarikan pada psikologi klinis dengan kepemimpinan humanis dan inovasi digital.',
-      en: 'Muhammad Rava Nabiel is an undergraduate Psychology student at Universitas Muhammadiyah Surakarta (class of 2023) and the 2026 Vice Chair of SPL at DPM F Psychology UMS, blending clinical psychology interests with humanist leadership and digital innovation.',
+      id: `${PROFILE.name} adalah mahasiswa S1 Psikologi Universitas Muhammadiyah Surakarta (angkatan 2023) sekaligus Wakil Ketua SPL DPM F Psikologi UMS 2026. Ia menggabungkan ketertarikan pada psikologi klinis dengan kepemimpinan humanis dan inovasi digital.`,
+      en: `${PROFILE.name} is an undergraduate Psychology student at Universitas Muhammadiyah Surakarta (class of 2023) and the 2026 Vice Chair of SPL at DPM F Psychology UMS, blending clinical psychology interests with humanist leadership and digital innovation.`,
     },
   },
   {
@@ -433,7 +480,7 @@ export const ASSISTANT_KNOWLEDGE: AssistantKnowledgeItem[] = [
   },
   {
     id: 'thesis',
-    keywords: ['skripsi', 'riset', 'penelitian', 'servqual', 'empathy', 'empati', 'thesis', 'klinis'],
+    keywords: ['skripsi', 'riset', 'penelitian', 'servqual', 'empathy', 'empati', 'thesis', 'klinis', 'pendidikan', 'education'],
     questionSample: {
       id: 'Apa topik skripsinya?',
       en: 'What is his thesis topic?',
@@ -444,8 +491,20 @@ export const ASSISTANT_KNOWLEDGE: AssistantKnowledgeItem[] = [
     },
   },
   {
+    id: 'skills',
+    keywords: ['skill', 'skills', 'kemampuan', 'keahlian', 'bisa', 'public', 'speaking', 'mc', 'psikometri'],
+    questionSample: {
+      id: 'Apa kemampuan utama Rava?',
+      en: 'What are Rava’s core skills?',
+    },
+    answer: {
+      id: `Kompetensi utama Rava meliputi: ${CORE_SKILLS.join(', ')}.`,
+      en: `Rava’s core competencies include: ${CORE_SKILLS.join(', ')}.`,
+    },
+  },
+  {
     id: 'lab',
-    keywords: ['excel', 'financial', 'keuangan', 'tiktok', 'karya', 'lab', 'project', 'porto'],
+    keywords: ['excel', 'financial', 'keuangan', 'tiktok', 'karya', 'lab', 'project', 'porto', 'showcase'],
     questionSample: {
       id: 'Karya apa saja yang ada di Creative Lab?',
       en: 'What works are in the Creative Lab?',
@@ -457,14 +516,14 @@ export const ASSISTANT_KNOWLEDGE: AssistantKnowledgeItem[] = [
   },
   {
     id: 'contact',
-    keywords: ['kontak', 'contact', 'email', 'ig', 'instagram', 'github', 'collab', 'hubungi'],
+    keywords: ['kontak', 'contact', 'email', 'ig', 'instagram', 'github', 'collab', 'hubungi', 'hire'],
     questionSample: {
       id: 'Bagaimana cara menghubungi Rava?',
       en: 'How can I contact Rava?',
     },
     answer: {
-      id: 'Kamu bisa menghubungi Rava lewat email nabielrava114@gmail.com, Instagram @mrofanabuel_, atau melihat repositorinya di GitHub @shrekyyy-king.',
-      en: 'You can reach Rava via email at nabielrava114@gmail.com, Instagram @mrofanabuel_, or GitHub @shrekyyy-king.',
+      id: `Kamu bisa menghubungi Rava lewat email ${PROFILE.emailPublic}, Instagram @mrofanabuel_, atau melihat repositorinya di GitHub @shrekyyy-king.`,
+      en: `You can reach Rava via email at ${PROFILE.emailPublic}, Instagram @mrofanabuel_, or GitHub @shrekyyy-king.`,
     },
   },
 ]

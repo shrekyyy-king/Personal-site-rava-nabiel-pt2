@@ -49,7 +49,9 @@ export function AudioProvider({ children }: { children: ReactNode }) {
 
   const ensureAudioGraph = useCallback(() => {
     if (!webAudioRef.current) {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
       const ctx = new AudioCtx()
       const analyser = ctx.createAnalyser()
       analyser.fftSize = 128
@@ -102,7 +104,6 @@ export function AudioProvider({ children }: { children: ReactNode }) {
         const chord = track.synthChordHz
         const freq = chord[step % chord.length]
 
-        // Warm atmospheric pad + sub pulse
         const osc = ctx.createOscillator()
         const noteGain = ctx.createGain()
         const filter = ctx.createBiquadFilter()

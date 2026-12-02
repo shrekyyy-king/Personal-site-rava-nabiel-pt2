@@ -6,7 +6,7 @@ export function FooterSection() {
   const { lang } = useLanguage()
 
   return (
-    <footer className="border-t border-zinc-900 bg-black py-12">
+    <footer className="border-t border-zinc-900 bg-black pb-24 pt-12">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:px-6 md:grid-cols-12">
         <div className="space-y-3 md:col-span-6">
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#950101]">
@@ -56,8 +56,13 @@ export function FooterSection() {
       </div>
 
       <div className="mx-auto mt-10 flex max-w-6xl flex-wrap items-center justify-between gap-2 border-t border-zinc-900/80 px-4 pt-6 font-mono text-[11px] text-zinc-600 sm:px-6">
-        <span>© {new Date().getFullYear()} Muhammad Rava Nabiel</span>
-        <span>Crimson Noir Edition · Psychology × Digital</span>
+        <span>© {new Date().getFullYear()} {PROFILE.name}</span>
+        <div className="flex items-center gap-4">
+          <a href="./admin.html" className="text-zinc-500 transition hover:text-[#FF0000]">
+            Content Studio
+          </a>
+          <span>Crimson Noir Edition · Psychology × Digital</span>
+        </div>
       </div>
     </footer>
   )
