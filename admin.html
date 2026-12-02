@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content Studio (admin.html) — Rava Nabiel Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #000000;
+        --surface: #0d0d10;
+        --surface-2: #141418;
+        --border: #27272a;
+        --crimson-deep: #3d0000;
+        --crimson: #950101;
+        --crimson-live: #ff0000;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        line-height: 1.5;
+      }
+      .mono { font-family: 'JetBrains Mono', monospace; }
+      .display { font-family: 'Oswald', sans-serif; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 80px; }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(0, 0, 0, 0.88);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid #18181b;
+      }
+      .header-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 14px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .btn {
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        padding: 9px 14px;
+        border-radius: 999px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: 0.18s ease;
+      }
+      .btn:hover { border-color: var(--crimson); }
+      .btn-primary {
+        background: var(--crimson);
+        border-color: var(--crimson-live);
+        color: #fff;
+      }
+      .btn-primary:hover { background: #b30000; }
+      .btn-danger { border-color: #521414; color: #fca5a5; }
+      .btn-danger:hover { background: var(--crimson-deep); }
+      .notice {
+        margin-top: 16px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid rgba(149, 1, 1, 0.55);
+        background: linear-gradient(135deg, rgba(61, 0, 0, 0.35), rgba(13, 13, 16, 0.9));
+        font-size: 13px;
+        color: #e4e4e7;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 22px 0;
+      }
+      .tab-btn {
+        cursor: pointer;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+      }
+      .tab-btn.active {
+        background: var(--crimson);
+        border-color: var(--crimson);
+        color: #fff;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+      }
+      label {
+        display: block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      input, textarea, select {
+        width: 100%;
+        background: #050507;
+        border: 1px solid #27272a;
+        border-radius: 10px;
+        padding: 10px 12px;
+        color: #f4f4f5;
+        font-family: inherit;
+        font-size: 13px;
+        outline: none;
+      }
+      input:focus, textarea:focus, select:focus {
+        border-color: var(--crimson);
+      }
+      textarea { min-height: 76px; resize: vertical; }
+      .item-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #1f1f24;
+      }
+      .portrait-box {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+      @media (max-width: 560px) {
+        .portrait-box { grid-template-columns: 1fr; }
+      }
+      .portrait-preview {
+        position: relative;
+        width: 150px;
+        aspect-ratio: 4 / 5;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: linear-gradient(180deg, rgba(61, 0, 0, 0.35), #000);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #52525b;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        text-align: center;
+        padding: 8px;
+      }
+      .portrait-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        filter: grayscale(100%) contrast(1.18) brightness(0.92);
+      }
+      .dropzone {
+        border: 1.5px dashed #3f3f46;
+        border-radius: 14px;
+        padding: 18px 14px;
+        text-align: center;
+        cursor: pointer;
+        background: #050507;
+        transition: 0.18s ease;
+      }
+      .dropzone:hover, .dropzone.dragover, .dropzone:focus-visible {
+        border-color: var(--crimson-live);
+        background: rgba(61, 0, 0, 0.25);
+        outline: none;
+      }
+      .dropzone strong { display: block; font-size: 13px; margin-bottom: 4px; }
+      .dropzone span { font-size: 11px; color: var(--muted); }
+      .hint { font-size: 11px; color: var(--muted); margin-top: 8px; }
+      .hint code { color: #d4d4d8; }
+      details.alt { margin-top: 12px; }
+      details.alt summary {
+        cursor: pointer;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      details.alt summary:hover { color: var(--text); }
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #0d0d10;
+        border: 1px solid var(--crimson-live);
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 999px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        box-shadow: 0 0 24px rgba(255, 0, 0, 0.25);
+        display: none;
+        z-index: 50;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div>
+          <span class="mono" style="font-size:11px;color:#ff0000;letter-spacing:0.18em;">CONTENT STUDIO · ADMIN</span>
+          <h1 class="display" style="margin:2px 0 0;font-size:26px;letter-spacing:0.03em;">RAVA NABIEL HUB EDITOR</h1>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-primary" onclick="saveLocalPreview()">Simpan Preview Lokal</button>
+          <button class="btn" onclick="downloadOverrideJson()">Download override.json</button>
+          <button class="btn" onclick="downloadPlaylistTs()">Download playlist.ts</button>
+          <a class="btn" href="./index.html">Lihat Web Utama →</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="notice">
+        <strong>Cara Pakai Cepat:</strong><br />
+        1) Edit data di bawah lalu klik <strong>Simpan Preview Lokal</strong> — klik <strong>Lihat Web Utama</strong> untuk langsung cek hasilnya di browser ini.<br />
+        2) Karena web ini di-host statis di GitHub Pages, klik <strong>Download override.json</strong> (dan <strong>playlist.ts</strong> jika mengubah lagu), lalu upload ke folder <code class="mono">src/data/</code> di repositori GitHub-mu supaya perubahan tampil permanen untuk semua pengunjung.<br />
+        3) <strong>Foto portrait:</strong> upload langsung di tab <em>Profil &amp; Foto</em> (otomatis dikecilkan &amp; dikompres). Fotonya ikut tersimpan di <code class="mono">override.json</code>, jadi tidak perlu hosting gambar terpisah.
+      </div>
+
+      <div class="tabs" id="tabs"></div>
+      <div id="panel"></div>
+
+      <div style="margin-top:24px;display:flex;justify-content:flex-end;">
+        <button class="btn btn-danger" onclick="resetDefaults()">Reset ke Data Bawaan</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+      const CONTENT_KEY = 'rava_hub_content_v1';
+      const PLAYLIST_KEY = 'rava_hub_playlist_v1';
+
+      const DEFAULT_DATA = {
+        profile: {
+          name: 'Muhammad Rava Nabiel',
+          shortName: 'RAVA NABIEL',
+          monogram: 'MRN',
+          backdropWord: 'PSYCHOLOGY',
+          greeting: { id: 'Halo, saya', en: "Hello, I'm" },
+          roleTitle: {
+            id: 'Mahasiswa Psikologi · Pemimpin Organisasi · Inovator Digital',
+            en: 'Psychology Scholar · Student Leader · Digital Innovator',
+          },
+          statusBadge: {
+            id: 'Terbuka untuk Kolaborasi & Riset',
+            en: 'Open for Collab & Research',
+          },
+          locationPublic: 'Klaten / Surakarta, Indonesia',
+          emailPublic: 'nabielrava114@gmail.com',
+          portraitUrl: '',
+          bio: {
+            id: 'Berangkat dari ketertarikan pada cara manusia berpikir, merasa, dan bertumbuh. Saya memadukan pendekatan psikologi klinis yang humanis dengan kepemimpinan strategis dan transformasi digital.',
+            en: 'Driven by curiosity about how people think, feel, and grow. I bridge humanist clinical psychology with strategic student leadership and practical digital innovation.',
+          },
+          manifesto: {
+            quote: {
+              id: 'Analitis dalam berpikir, humanis dalam memahami manusia. Sekecil apa pun sebuah gagasan, tetaplah gagasan; siapa pun yang bersuara, tetap layak didengar.',
+              en: 'Analytical in thought, humanist in understanding people. No matter how small an idea is, it remains an idea; whoever speaks deserves to be heard.',
+            },
+            values: ['Aktif', 'Kreatif', 'Solutif', 'Humanis'],
+            footerNote: {
+              id: 'Menuju Pendidikan Profesi Psikolog',
+              en: 'Pathway to Professional Psychologist Education',
+            },
+          },
+        },
+        socialLinks: [
+          { id: 'instagram', label: 'Instagram', handle: '@mrofanabuel_', url: 'https://instagram.com/mrofanabuel_?bqrl=MWR4dnFuYzVxY3VjaQ==', category: 'social', isPlaceholder: false },
+          { id: 'linkedin', label: 'LinkedIn', handle: 'Muhammad Rava Nabiel', url: 'https://linkedin.com', category: 'social', isPlaceholder: true },
+          { id: 'github', label: 'GitHub', handle: '@shrekyyy-king', url: 'https://github.com/shrekyyy-king', category: 'code', isPlaceholder: false },
+          { id: 'tiktok', label: 'TikTok', handle: '@mrofanabuel_', url: 'https://www.tiktok.com', category: 'social', isPlaceholder: true },
+          { id: 'email', label: 'Email', handle: 'nabielrava114@gmail.com', url: 'mailto:nabielrava114@gmail.com', category: 'contact', isPlaceholder: false },
+        ],
+        creativeLabItems: [
+          {
+            id: 'excel-personal-cashflow',
+            index: '01',
+            category: 'excel',
+            title: { id: 'Automated Cashflow & Habit Tracker (Excel)', en: 'Automated Cashflow & Habit Tracker (Excel)' },
+            subtitle: { id: 'Spreadsheet Engineering · Formula & Dashboard', en: 'Spreadsheet Engineering · Formula & Dashboard' },
+            description: {
+              id: 'Ruang untuk template Excel interaktif — pencatatan arus kas, budgeting bulanan, hingga evaluasi produktivitas dengan dashboard otomatis.',
+              en: 'Interactive Excel workbook suite covering monthly budgeting, cashflow tracking, and automated productivity dashboards.',
+            },
+            highlights: [
+              { id: 'Pivot & formula dinamis siap pakai', en: 'Dynamic formulas & automated summaries' },
+              { id: 'Tampilan bersih untuk pemantauan harian', en: 'Clean daily tracking layout' },
+            ],
+            actionLabel: { id: 'Buka Preview / Unduh Template', en: 'Open Preview / Download' },
+            url: 'https://github.com/shrekyyy-king',
+            isPlaceholder: true,
+          },
+          {
+            id: 'financial-web-app',
+            index: '02',
+            category: 'financial-web',
+            title: { id: 'Personal Financial Web Dashboard', en: 'Personal Financial Web Dashboard' },
+            subtitle: { id: 'Web Utility · Budgeting & Visualisasi', en: 'Web Utility · Budgeting & Visualization' },
+            description: {
+              id: 'Eksplorasi web keuangan pribadi untuk memvisualisasikan pemasukan, alokasi pos dana, dan simulasi target tabungan secara instan di browser.',
+              en: 'Browser-based personal finance utility to visualize income allocation, expenses, and savings targets interactively.',
+            },
+            highlights: [
+              { id: 'Fokus UX sederhana agar konsisten mencatat', en: 'Frictionless UX built for consistent habit tracking' },
+              { id: 'Dapat dibuka langsung dari desktop & HP', en: 'Responsive across desktop and mobile' },
+            ],
+            actionLabel: { id: 'Kunjungi Live Web', en: 'Launch Live Web' },
+            url: 'https://github.com/shrekyyy-king',
+            isPlaceholder: true,
+          },
+          {
+            id: 'tiktok-storytelling',
+            index: '03',
+            category: 'tiktok',
+            title: { id: 'Short-Form Video & Storytelling (TikTok)', en: 'Short-Form Video & Storytelling (TikTok)' },
+            subtitle: { id: 'Konten Digital · Refleksi, Psikologi & Produktivitas', en: 'Digital Content · Psychology, Reflections & Productivity' },
+            description: {
+              id: 'Kurasi video pendek yang meramu sudut pandang psikologi sehari-hari, dinamika mahasiswa, dan pengemasan visual yang ringkas.',
+              en: 'Curated short-form videos blending everyday psychology perspectives, student life reflections, and crisp visual storytelling.',
+            },
+            highlights: [
+              { id: 'Skrip padat & hook pembuka terukur', en: 'Structured scripting & engaging visual hooks' },
+              { id: 'Siap diisi embed atau link video pilihan', en: 'Ready for direct video embeds or links' },
+            ],
+            actionLabel: { id: 'Tonton di TikTok', en: 'Watch on TikTok' },
+            url: 'https://www.tiktok.com',
+            isPlaceholder: true,
+          },
+        ],
+        coreSkills: [
+          'Psychological Observation',
+          'Psychometric Validation (SERVQUAL)',
+          'Public Speaking & MC',
+          'Facilitation & Moderation',
+          'Leadership & Decision Making',
+          'Student Advocacy',
+          'Digital Workflow Innovation',
+          'Spreadsheet Modeling (Excel)',
+          'Financial Web Prototyping',
+        ],
+      };
+
+      const DEFAULT_PLAYLIST = [
+        {
+          id: 'track-1',
+          title: 'Midnight Crimson (Viral Lo-Fi Edit)',
+          artist: 'Curated Session · 01',
+          mood: { id: 'Viral Late-Night Chill', en: 'Viral Late-Night Chill' },
+          durationLabel: '03:18',
+          bpm: 88,
+          audioUrl: '',
+          externalUrl: 'https://open.spotify.com',
+          synthChordHz: [146.83, 174.61, 220.0, 261.63],
+        },
+        {
+          id: 'track-2',
+          title: 'Velvet Echoes (Trending R&B Groove)',
+          artist: 'Curated Session · 02',
+          mood: { id: 'Smooth & Moody', en: 'Smooth & Moody' },
+          durationLabel: '02:54',
+          bpm: 96,
+          audioUrl: '',
+          externalUrl: 'https://open.spotify.com',
+          synthChordHz: [130.81, 164.81, 196.0, 246.94],
+        },
+        {
+          id: 'track-3',
+          title: 'Noir Empathy (Focus Ambient)',
+          artist: 'Curated Session · 03',
+          mood: { id: 'Deep Focus & Study', en: 'Deep Focus & Study' },
+          durationLabel: '03:42',
+          bpm: 78,
+          audioUrl: '',
+          externalUrl: 'https://open.spotify.com',
+          synthChordHz: [110.0, 130.81, 164.81, 196.0],
+        },
+      ];
+
+      function loadState() {
+        let content = structuredClone(DEFAULT_DATA);
+        let playlist = structuredClone(DEFAULT_PLAYLIST);
+        try {
+          const savedC = localStorage.getItem(CONTENT_KEY);
+          if (savedC) {
+            const parsed = JSON.parse(savedC);
+            content = {
+              ...content,
+              ...parsed,
+              profile: { ...content.profile, ...(parsed.profile || {}) },
+            };
+          }
+          const savedP = localStorage.getItem(PLAYLIST_KEY);
+          if (savedP) {
+            const parsedP = JSON.parse(savedP);
+            if (Array.isArray(parsedP) && parsedP.length) playlist = parsedP;
+          }
+        } catch {}
+        return { content, playlist };
+      }
+
+      const state = loadState();
+      let activeTab = 'profile';
+
+      const TABS = [
+        { id: 'profile', label: '01 · Profil & Foto' },
+        { id: 'links', label: '02 · Tautan Cepat' },
+        { id: 'lab', label: '03 · Creative Lab (Excel/Web/TikTok)' },
+        { id: 'skills', label: '04 · Skills & Manifesto' },
+        { id: 'music', label: '05 · Playlist Musik' },
+      ];
+
+      function notify(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2600);
+      }
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderTabs() {
+        const container = document.getElementById('tabs');
+        container.innerHTML = TABS.map(
+          (t) => `<button class="tab-btn ${activeTab === t.id ? 'active' : ''}" onclick="setTab('${t.id}')">${t.label}</button>`
+        ).join('');
+      }
+
+      function setTab(id) {
+        activeTab = id;
+        renderTabs();
+        renderPanel();
+      }
+
+      function renderPanel() {
+        const panel = document.getElementById('panel');
+        const c = state.content;
+
+        if (activeTab === 'profile') {
+          const p = c.profile;
+          panel.innerHTML = `
+            <div class="card">
+              <div class="item-head"><strong class="mono">Identitas Utama</strong></div>
+              <div class="grid-2">
+                <div><label>Nama Lengkap</label><input value="${esc(p.name)}" oninput="state.content.profile.name=this.value" /></div>
+                <div><label>Display Name (Hero)</label><input value="${esc(p.shortName)}" oninput="state.content.profile.shortName=this.value" /></div>
+                <div><label>Teks Besar Belakang Foto</label><input value="${esc(p.backdropWord)}" oninput="state.content.profile.backdropWord=this.value" /></div>
+                <div><label>Lokasi Publik</label><input value="${esc(p.locationPublic)}" oninput="state.content.profile.locationPublic=this.value" /></div>
+                <div><label>Email Publik</label><input value="${esc(p.emailPublic)}" oninput="state.content.profile.emailPublic=this.value" /></div>
+              </div>
+              ${renderPortraitBlock(p.portraitUrl)}
+              <div class="grid-2" style="margin-top:14px;">
+                <div><label>Role Title (ID)</label><input value="${esc(p.roleTitle.id)}" oninput="state.content.profile.roleTitle.id=this.value" /></div>
+                <div><label>Role Title (EN)</label><input value="${esc(p.roleTitle.en)}" oninput="state.content.profile.roleTitle.en=this.value" /></div>
+                <div><label>Bio (ID)</label><textarea oninput="state.content.profile.bio.id=this.value">${esc(p.bio.id)}</textarea></div>
+                <div><label>Bio (EN)</label><textarea oninput="state.content.profile.bio.en=this.value">${esc(p.bio.en)}</textarea></div>
+              </div>
+            </div>
+          `;
+        } else if (activeTab === 'links') {
+          panel.innerHTML = `
+            <div style="margin-bottom:12px;">
+              <button class="btn btn-primary" onclick="addLink()">+ Tambah Tautan</button>
+            </div>
+            ${c.socialLinks.map((link, i) => `
+              <div class="card">
+                <div class="item-head">
+                  <strong class="mono">#${i + 1} · ${esc(link.label)}</strong>
+                  <button class="btn btn-danger" onclick="removeLink(${i})">Hapus</button>
+                </div>
+                <div class="grid-2">
+                  <div><label>Label</label><input value="${esc(link.label)}" oninput="state.content.socialLinks[${i}].label=this.value" /></div>
+                  <div><label>Handle / Subteks</label><input value="${esc(link.handle)}" oninput="state.content.socialLinks[${i}].handle=this.value" /></div>
+                  <div><label>URL Tujuan</label><input value="${esc(link.url)}" oninput="state.content.socialLinks[${i}].url=this.value" /></div>
+                  <div>
+                    <label>Status Placeholder ("soon")</label>
+                    <select onchange="state.content.socialLinks[${i}].isPlaceholder=(this.value==='true')">
+                      <option value="false" ${!link.isPlaceholder ? 'selected' : ''}>Aktif (Sembunyikan badge soon)</option>
+                      <option value="true" ${link.isPlaceholder ? 'selected' : ''}>Belum siap (Tampilkan badge soon)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          `;
+        } else if (activeTab === 'lab') {
+          panel.innerHTML = `
+            <div style="margin-bottom:12px;">
+              <button class="btn btn-primary" onclick="addLabItem()">+ Tambah Karya Creative Lab</button>
+            </div>
+            ${c.creativeLabItems.map((item, i) => `
+              <div class="card">
+                <div class="item-head">
+                  <strong class="mono">${esc(item.index)} · ${esc(item.category.toUpperCase())}</strong>
+                  <button class="btn btn-danger" onclick="removeLab(${i})">Hapus</button>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label>Kategori</label>
+                    <select onchange="state.content.creativeLabItems[${i}].category=this.value">
+                      <option value="excel" ${item.category === 'excel' ? 'selected' : ''}>Excel Tools</option>
+                      <option value="financial-web" ${item.category === 'financial-web' ? 'selected' : ''}>Financial Web</option>
+                      <option value="tiktok" ${item.category === 'tiktok' ? 'selected' : ''}>TikTok Video</option>
+                    </select>
+                  </div>
+                  <div><label>URL Karya / Link Embed</label><input value="${esc(item.url)}" oninput="state.content.creativeLabItems[${i}].url=this.value" /></div>
+                  <div><label>Judul (ID)</label><input value="${esc(item.title.id)}" oninput="state.content.creativeLabItems[${i}].title.id=this.value" /></div>
+                  <div><label>Judul (EN)</label><input value="${esc(item.title.en)}" oninput="state.content.creativeLabItems[${i}].title.en=this.value" /></div>
+                  <div><label>Deskripsi (ID)</label><textarea oninput="state.content.creativeLabItems[${i}].description.id=this.value">${esc(item.description.id)}</textarea></div>
+                  <div><label>Deskripsi (EN)</label><textarea oninput="state.content.creativeLabItems[${i}].description.en=this.value">${esc(item.description.en)}</textarea></div>
+                  <div>
+                    <label>Status</label>
+                    <select onchange="state.content.creativeLabItems[${i}].isPlaceholder=(this.value==='true')">
+                      <option value="false" ${!item.isPlaceholder ? 'selected' : ''}>Siap Publik</option>
+                      <option value="true" ${item.isPlaceholder ? 'selected' : ''}>Template Slot</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          `;
+        } else if (activeTab === 'skills') {
+          panel.innerHTML = `
+            <div class="card">
+              <div class="item-head"><strong class="mono">Core Skills & Manifesto</strong></div>
+              <div>
+                <label>Daftar Skills (pisahkan dengan koma)</label>
+                <textarea oninput="state.content.coreSkills=this.value.split(',').map(s=>s.trim()).filter(Boolean)">${esc(c.coreSkills.join(', '))}</textarea>
+              </div>
+              <div class="grid-2" style="margin-top:14px;">
+                <div><label>Kutipan Manifesto (ID)</label><textarea oninput="state.content.profile.manifesto.quote.id=this.value">${esc(c.profile.manifesto.quote.id)}</textarea></div>
+                <div><label>Kutipan Manifesto (EN)</label><textarea oninput="state.content.profile.manifesto.quote.en=this.value">${esc(c.profile.manifesto.quote.en)}</textarea></div>
+              </div>
+            </div>
+          `;
+        } else if (activeTab === 'music') {
+          panel.innerHTML = `
+            <div style="margin-bottom:12px;">
+              <button class="btn btn-primary" onclick="addTrack()">+ Tambah Lagu</button>
+            </div>
+            ${state.playlist.map((tr, i) => `
+              <div class="card">
+                <div class="item-head">
+                  <strong class="mono">Track #${i + 1} · ${esc(tr.title)}</strong>
+                  <button class="btn btn-danger" onclick="removeTrack(${i})">Hapus</button>
+                </div>
+                <div class="grid-2">
+                  <div><label>Judul Lagu</label><input value="${esc(tr.title)}" oninput="state.playlist[${i}].title=this.value" /></div>
+                  <div><label>Artis / Sesi</label><input value="${esc(tr.artist)}" oninput="state.playlist[${i}].artist=this.value" /></div>
+                  <div><label>Mood (ID)</label><input value="${esc(tr.mood.id)}" oninput="state.playlist[${i}].mood.id=this.value" /></div>
+                  <div><label>Mood (EN)</label><input value="${esc(tr.mood.en)}" oninput="state.playlist[${i}].mood.en=this.value" /></div>
+                  <div><label>File Audio Lokal (opsional, mis. ./audio/lagu.mp3)</label><input value="${esc(tr.audioUrl || '')}" oninput="state.playlist[${i}].audioUrl=this.value" /></div>
+                  <div><label>Link Spotify / YouTube</label><input value="${esc(tr.externalUrl || '')}" oninput="state.playlist[${i}].externalUrl=this.value" /></div>
+                </div>
+              </div>
+            `).join('')}
+          `;
+        }
+      }
+
+      /* ---------- Upload Foto Portrait ---------- */
+      const PORTRAIT_MAX_INPUT_BYTES = 20 * 1024 * 1024; // file asli maks 20 MB
+      const PORTRAIT_MAX_SIDE = 1000; // sisi terpanjang hasil (px)
+      const PORTRAIT_TARGET_BYTES = 350 * 1024; // target ukuran hasil ~350 KB
+      const WEBP_OK = (() => {
+        try {
+          return document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp');
+        } catch {
+          return false;
+        }
+      })();
+      let portraitMeta = null; // info sesi upload terakhir (nama, ukuran asli)
+
+      function dataUrlBytes(u) {
+        const i = u.indexOf(',');
+        return i < 0 ? 0 : Math.round(((u.length - i - 1) * 3) / 4);
+      }
+      function fmtSize(b) {
+        return b >= 1048576 ? (b / 1048576).toFixed(2) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+      }
+
+      function renderPortraitBlock(url) {
+        const isData = typeof url === 'string' && url.startsWith('data:');
+        const has = !!url;
+        let info = 'Belum ada foto. Web utama menampilkan slot monogram.';
+        if (has && isData) {
+          info = 'Foto terunggah · ' + fmtSize(dataUrlBytes(url));
+          if (portraitMeta) {
+            info += ' (asli: ' + esc(portraitMeta.name) + ', ' + fmtSize(portraitMeta.bytes) + ' → ' + portraitMeta.w + '×' + portraitMeta.h + ' px)';
+          }
+        } else if (has) {
+          info = 'Memakai tautan eksternal / path file.';
+        }
+        return `
+          <div style="margin-top:18px;">
+            <label>Foto Portrait</label>
+            <div class="portrait-box">
+              <div class="portrait-preview">
+                ${has ? `<img src="${esc(url)}" alt="Preview portrait" />` : 'Belum ada foto'}
+              </div>
+              <div>
+                <div class="dropzone" id="portrait-drop" tabindex="0" role="button"
+                  aria-label="Upload foto portrait"
+                  onclick="document.getElementById('portrait-file').click()"
+                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('portrait-file').click();}"
+                  ondragover="event.preventDefault();this.classList.add('dragover')"
+                  ondragleave="this.classList.remove('dragover')"
+                  ondrop="onPortraitDrop(event)">
+                  <strong>${has ? 'Ganti foto' : 'Upload foto'}</strong>
+                  <span>Klik, atau seret &amp; lepas gambar ke sini · JPG / PNG / WebP</span>
+                </div>
+                <input id="portrait-file" type="file" accept="image/*" style="display:none"
+                  onchange="handlePortraitFile(this.files[0]); this.value='';" />
+                <div class="hint" id="portrait-info">${info}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+                  ${has ? `<button class="btn btn-danger" onclick="removePortrait()">Hapus Foto</button>` : ''}
+                  ${isData ? `<button class="btn" onclick="downloadPortraitFile()">Download file gambar</button>` : ''}
+                </div>
+                <div class="hint">Preview tampil monokrom, sama seperti di web utama. Foto otomatis dikecilkan (maks ${PORTRAIT_MAX_SIDE}px) dan dikompres agar ringan.</div>
+              </div>
+            </div>
+            <details class="alt">
+              <summary>Atau pakai URL / path gambar (opsional)</summary>
+              <div style="margin-top:8px;">
+                <input value="${isData ? '' : esc(url)}" placeholder="./images/portrait.jpg atau https://..."
+                  oninput="state.content.profile.portraitUrl=this.value; portraitMeta=null;" />
+                <div class="hint">Jika diisi, URL ini menggantikan foto yang diupload. Untuk path lokal, taruh file di <code class="mono">public/images/</code>. Tombol “Download file gambar” di atas bisa dipakai untuk itu.</div>
+              </div>
+            </details>
+          </div>`;
+      }
+
+      function loadImageSource(file) {
+        if ('createImageBitmap' in window) {
+          return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => loadViaImgTag(file));
+        }
+        return loadViaImgTag(file);
+      }
+      function loadViaImgTag(file) {
+        return new Promise((resolve, reject) => {
+          const objUrl = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => { URL.revokeObjectURL(objUrl); resolve(img); };
+          img.onerror = () => { URL.revokeObjectURL(objUrl); reject(new Error('decode')); };
+          img.src = objUrl;
+        });
+      }
+
+      async function compressPortrait(file) {
+        const src = await loadImageSource(file);
+        const sw = src.naturalWidth || src.width;
+        const sh = src.naturalHeight || src.height;
+        if (!sw || !sh) throw new Error('empty');
+
+        // JPEG tetap JPEG; format lain (PNG/WebP) -> WebP bila didukung, kalau tidak JPEG berlatar hitam.
+        const mime = file.type === 'image/jpeg' || !WEBP_OK ? 'image/jpeg' : 'image/webp';
+        let side = PORTRAIT_MAX_SIDE;
+        let quality = 0.86;
+        let out = '';
+        let w = sw;
+        let h = sh;
+
+        for (let attempt = 0; attempt < 6; attempt++) {
+          const scale = Math.min(1, side / Math.max(sw, sh));
+          w = Math.max(1, Math.round(sw * scale));
+          h = Math.max(1, Math.round(sh * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) throw new Error('canvas');
+          if (mime === 'image/jpeg') {
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, w, h);
+          }
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(src, 0, 0, w, h);
+          out = canvas.toDataURL(mime, quality);
+          if (dataUrlBytes(out) <= PORTRAIT_TARGET_BYTES) break;
+          quality = Math.max(0.5, quality - 0.1);
+          side = Math.round(side * 0.85);
+        }
+        if (typeof src.close === 'function') src.close();
+        return { dataUrl: out, w, h };
+      }
+
+      async function handlePortraitFile(file) {
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          notify('File harus berupa gambar (JPG, PNG, atau WebP).');
+          return;
+        }
+        if (file.size > PORTRAIT_MAX_INPUT_BYTES) {
+          notify('Gambar terlalu besar (maks 20 MB). Coba file yang lebih kecil.');
+          return;
+        }
+        notify('Memproses foto…');
+        try {
+          const res = await compressPortrait(file);
+          state.content.profile.portraitUrl = res.dataUrl;
+          portraitMeta = { name: file.name, bytes: file.size, w: res.w, h: res.h };
+          renderPanel();
+          notify('Foto siap (' + fmtSize(dataUrlBytes(res.dataUrl)) + '). Klik “Simpan Preview Lokal”.');
+        } catch {
+          notify('Gagal membaca gambar. Coba format JPG/PNG/WebP lain.');
+        }
+      }
+
+      function onPortraitDrop(ev) {
+        ev.preventDefault();
+        ev.currentTarget.classList.remove('dragover');
+        const f = ev.dataTransfer && ev.dataTransfer.files ? ev.dataTransfer.files[0] : null;
+        handlePortraitFile(f);
+      }
+
+      function removePortrait() {
+        state.content.profile.portraitUrl = '';
+        portraitMeta = null;
+        renderPanel();
+        notify('Foto dihapus. Klik “Simpan Preview Lokal” untuk menerapkan.');
+      }
+
+      function downloadPortraitFile() {
+        const u = state.content.profile.portraitUrl;
+        if (!u || !u.startsWith('data:')) return;
+        const ext = u.startsWith('data:image/webp') ? 'webp' : u.startsWith('data:image/png') ? 'png' : 'jpg';
+        const a = document.createElement('a');
+        a.href = u;
+        a.download = 'portrait.' + ext;
+        a.click();
+        notify('portrait.' + ext + ' didownload. Taruh di public/images/ jika ingin pakai path file.');
+      }
+
+      function addLink() {
+        state.content.socialLinks.push({
+          id: 'link-' + Date.now(),
+          label: 'Link Baru',
+          handle: '@handle',
+          url: 'https://',
+          category: 'social',
+          isPlaceholder: false,
+        });
+        renderPanel();
+      }
+      function removeLink(i) { state.content.socialLinks.splice(i, 1); renderPanel(); }
+
+      function addLabItem() {
+        const idx = String(state.content.creativeLabItems.length + 1).padStart(2, '0');
+        state.content.creativeLabItems.push({
+          id: 'lab-' + Date.now(),
+          index: idx,
+          category: 'excel',
+          title: { id: 'Karya Baru', en: 'New Work' },
+          subtitle: { id: 'Deskripsi singkat', en: 'Short subtitle' },
+          description: { id: 'Penjelasan karya...', en: 'Project description...' },
+          highlights: [{ id: 'Poin utama', en: 'Key highlight' }],
+          actionLabel: { id: 'Buka Karya', en: 'Open Work' },
+          url: 'https://github.com/shrekyyy-king',
+          isPlaceholder: false,
+        });
+        renderPanel();
+      }
+      function removeLab(i) { state.content.creativeLabItems.splice(i, 1); renderPanel(); }
+
+      function addTrack() {
+        state.playlist.push({
+          id: 'track-' + Date.now(),
+          title: 'Track Baru',
+          artist: 'Curated Session',
+          mood: { id: 'Chill Vibe', en: 'Chill Vibe' },
+          durationLabel: '03:00',
+          bpm: 90,
+          audioUrl: '',
+          externalUrl: 'https://open.spotify.com',
+          synthChordHz: [146.83, 174.61, 220.0, 261.63],
+        });
+        renderPanel();
+      }
+      function removeTrack(i) { state.playlist.splice(i, 1); renderPanel(); }
+
+      function saveLocalPreview() {
+        try {
+          localStorage.setItem(CONTENT_KEY, JSON.stringify(state.content));
+          localStorage.setItem(PLAYLIST_KEY, JSON.stringify(state.playlist));
+          notify('Preview lokal tersimpan! Klik "Lihat Web Utama" untuk cek.');
+        } catch {
+          notify('Gagal menyimpan: penyimpanan browser penuh. Coba foto yang lebih kecil.');
+        }
+      }
+
+      function resetDefaults() {
+        localStorage.removeItem(CONTENT_KEY);
+        localStorage.removeItem(PLAYLIST_KEY);
+        location.reload();
+      }
+
+      function downloadFile(filename, text) {
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }
+
+      function downloadPlaylistTs() {
+        const cleanTracks = state.playlist.map((t) => {
+          const copy = { ...t };
+          if (!copy.audioUrl) delete copy.audioUrl;
+          if (!copy.externalUrl) delete copy.externalUrl;
+          return copy;
+        });
+        const code = `import type { TrackItem } from '../types/portfolio'\n\nexport const STORAGE_PLAYLIST_KEY = '${PLAYLIST_KEY}'\n\nfunction readPlaylistOverride(): TrackItem[] | null {\n  if (typeof window === 'undefined') return null\n  try {\n    const raw = window.localStorage.getItem(STORAGE_PLAYLIST_KEY)\n    if (!raw) return null\n    const parsed = JSON.parse(raw) as TrackItem[]\n    return Array.isArray(parsed) && parsed.length > 0 ? parsed : null\n  } catch {\n    return null\n  }\n}\n\nexport const PLAYLIST: TrackItem[] = readPlaylistOverride() ?? ${JSON.stringify(cleanTracks, null, 2)}\n`;
+        downloadFile('playlist.ts', code);
+        notify('File playlist.ts berhasil didownload!');
+      }
+
+      function downloadOverrideJson() {
+        const payload = JSON.stringify(state.content, null, 2);
+        downloadFile('override.json', payload);
+        notify('override.json didownload! Upload ke src/data/override.json di GitHub.');
+      }
+
+      renderTabs();
+      renderPanel();
+    </script>
+  </body>
+</html>
