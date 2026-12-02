@@ -7,7 +7,7 @@ import {
   useMotionValue,
   useReducedMotion,
 } from 'framer-motion'
-import type { MotionValue, TargetAndTransition } from 'framer-motion'
+import type { MotionValue } from 'framer-motion'
 import {
   ChevronUp,
   ExternalLink,
@@ -486,13 +486,11 @@ export default function MusicPlayerDrawer() {
   const showMini = !isPlayerExpanded && !isPlaygroundOpen
   const volumePct = Math.round(volume * 100)
 
-  // Animasi drawer: bottom sheet (mobile), panel samping (desktop), fade jika reduced motion.
-  const hiddenState: TargetAndTransition = reduceMotion
-    ? { opacity: 0 }
+  const drawerHidden = reduceMotion
+    ? { x: 0, y: 0, opacity: 0 }
     : isDesktop
-      ? { x: '100%', opacity: 1 }
-      : { y: '100%', opacity: 1 }
-  const shownState: TargetAndTransition = { x: 0, y: 0, opacity: 1 }
+      ? { x: '100%', y: 0, opacity: 1 }
+      : { x: 0, y: '100%', opacity: 1 }
 
   return (
     <>
@@ -505,7 +503,7 @@ export default function MusicPlayerDrawer() {
             aria-label={t(TEXT.miniPlayer)}
             className="fixed bottom-4 left-4 z-40 flex items-center gap-2 rounded-full border border-[#950101]/50 bg-black/90 py-1.5 pl-1.5 pr-2 backdrop-blur-md"
             style={{
-              width: 'min(18rem, calc(100vw - 6.5rem))',
+              width: 'min(17.5rem, calc(100vw - 10.5rem))',
               boxShadow: '0 0 22px rgba(149,1,1,0.3)',
             }}
             initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
@@ -568,9 +566,9 @@ export default function MusicPlayerDrawer() {
             tabIndex={-1}
             className="fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-y-auto rounded-t-2xl border-t border-[#950101]/50 bg-black text-neutral-100 focus:outline-none md:inset-x-auto md:bottom-0 md:right-0 md:top-0 md:h-full md:max-h-none md:w-full md:max-w-md md:rounded-l-2xl md:rounded-t-none md:border-l md:border-t-0"
             style={{ boxShadow: '0 0 40px rgba(149,1,1,0.35)' }}
-            initial={hiddenState}
-            animate={shownState}
-            exit={hiddenState}
+            initial={drawerHidden}
+            animate={{ x: 0, y: 0, opacity: 1 }}
+            exit={drawerHidden}
             transition={
               reduceMotion
                 ? { duration: 0.15 }
