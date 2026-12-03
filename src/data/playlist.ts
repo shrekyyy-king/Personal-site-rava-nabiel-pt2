@@ -1,6 +1,12 @@
+import fileOverride from './override.json'
 import type { TrackItem } from '../types/portfolio'
 
 export const STORAGE_PLAYLIST_KEY = 'rava_hub_playlist_v1'
+
+function readPublishedPlaylist(): TrackItem[] | null {
+  const list = (fileOverride as unknown as { playlist?: TrackItem[] }).playlist
+  return Array.isArray(list) && list.length > 0 ? list : null
+}
 
 function readPlaylistOverride(): TrackItem[] | null {
   if (typeof window === 'undefined') return null
@@ -20,7 +26,7 @@ function readPlaylistOverride(): TrackItem[] | null {
  * - Jika `audioUrl` dikosongkan, AudioEngine otomatis menghasilkan ambient groove Web Audio
  *   yang nyata dan menggerakkan Vinyl + Visualizer tanpa error hak cipta di GitHub.
  */
-export const PLAYLIST: TrackItem[] = readPlaylistOverride() ?? [
+export const PLAYLIST: TrackItem[] = readPlaylistOverride() ?? readPublishedPlaylist() ?? [
   {
     id: 'track-1',
     title: 'Midnight Crimson (Viral Lo-Fi Edit)',

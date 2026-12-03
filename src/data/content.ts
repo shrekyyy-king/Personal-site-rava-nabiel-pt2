@@ -74,7 +74,7 @@ const DEFAULT_PROFILE = {
 }
 
 const localOverride = readContentOverride()
-const baseOverride = fileOverride as ContentOverride
+const baseOverride = fileOverride as unknown as ContentOverride
 const override: ContentOverride = {
   ...baseOverride,
   ...localOverride,
